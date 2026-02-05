@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ma Valentine 💖</title>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+        font-family: 'Georgia', serif;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.97);
+        padding: 25px;
+        border-radius: 25px;
+        width: 90%;
+        max-width: 360px;
+        text-align: center;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 {
+        color: #d6336c;
+        font-size: 1.6em;
+    }
+
+    p {
+        font-size: 1em;
+        line-height: 1.5;
+    }
+
+    .question {
+        font-size: 1.2em;
+        margin: 20px 0;
+        color: #c9184a;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        position: relative;
+        height: 70px;
+    }
+
+    button {
+        padding: 14px 20px;
+        font-size: 1em;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        width: 45%;
+    }
+
+    .yes {
+        background: #d6336c;
+        color: white;
+    }
+
+    .no {
+        background: #adb5bd;
+        color: white;
+        position: absolute;
+        right: 0;
+    }
+
+    .love {
+        display: none;
+        margin-top: 20px;
+        animation: pop 1s ease;
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0); }
+        100% { transform: scale(1); }
+    }
+
+    .heart {
+        position: fixed;
+        top: -10px;
+        font-size: 18px;
+        animation: fall 3s linear forwards;
+        z-index: 1;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(100vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>💖 Theodore Gray Janes 💖</h1>
+
+    <p>
+        Chaque jour avec toi est un cadeau.<br>
+        Ton sourire éclaire mes moments sombres,<br>
+        et ton amour rend tout plus beau.
+    </p>
+
+    <div class="question">
+        Veux-tu être ma Valentine ? 💘
+    </div>
+
+    <div class="buttons">
+        <button class="yes" onclick="sayYes()">Oui 💕</button>
+        <button class="no" id="noBtn" ontouchstart="moveNo()">Non 🙃</button>
+    </div>
+
+    <div class="love" id="loveMsg">
+        <p style="font-size:1.2em; color:#d6336c;">
+            Tu viens de rendre mon cœur le plus heureux du monde 💞
+        </p>
+        <p>Je t’aime plus que les mots peuvent le dire.</p>
+        <p><strong>— Rossiny</strong></p>
+    </div>
+</div>
+
+<script>
+    function sayYes() {
+        document.getElementById("loveMsg").style.display = "block";
+        startHearts();
+    }
+
+    function moveNo() {
+        const btn = document.getElementById("noBtn");
+        const container = document.query
